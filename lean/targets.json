@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122521-E20D-hardin-a229529-one-defect-coloring-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count arrays of $n$ rows and three columns with entries in $\\{0,1,2\\}$. Read the cells from left to right within each row and from top to bottom across the rows. Each occurrence of a color $c$ must be preceded by an occurrence of every color smaller than $c$.\n\nUse the bonds from $(i,j)$ to $(i,j+1)$ and to $(i+1,j+1)$, together with those from $(i,j+1)$ to $(i+1,j)$, whenever both cells are in the array. Exactly one bond must have equal colors at its two endpoints.\n\nIs the following recurrence valid in $\\mathbb{Z}$ for every integer $n\\ge 6$?\n$$a(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).$$",
+          "title": "Hardin’s three-column one-defect coloring recurrence (OEIS A229529)",
+          "value": "From the sixth term onward, the recurrence computes the count at each length from the counts at the four preceding lengths."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 3$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。按从上到下的顺序读各行，每行从左到右读。每次遇到颜色 $c$ 时，所有小于 $c$ 的颜色都必须已在前面的格子出现过。\n\n只考虑 $(i,j)$ 与 $(i,j+1)$、$(i,j)$ 与 $(i+1,j+1)$、$(i,j+1)$ 与 $(i+1,j)$ 之间的连边，且两个格子都必须位于数组内。恰有一条连边的两端颜色相同。\n\n对每个整数 $n\\ge 6$，下列递推式在 $\\mathbb{Z}$ 中是否成立？\n$$a(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).$$",
+          "title": "Hardin 的三列单缺陷三染色递推（OEIS A229529）",
+          "value": "从第六项起，这一递推式可由前面相邻的四项算出当前长度的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229529, FORMULA (%F), first line, “Empirical: a(n) = 10*a(n-1) - 29*a(n-2) + 20*a(n-3) - 4*a(n-4) for n>5.” The sequence description fixes the array and OFFSET (%O) gives 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is the credited author of A229529. The entry labels the recurrence empirical. TrureTuring registered the full recurrence in issue #31121 and proved it for the literal array count at the cited commit.",
+        "revision": "93af8f80034e62867ecc3cdd0018d2961e9e73c0",
+        "sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8"
+      },
+      "state": "preparing",
+      "target_digest": "4474169bd82a97ee2a025344e764394eaa679541a23ffabc7284c2de229d1661"
+    }
+  }
 }
