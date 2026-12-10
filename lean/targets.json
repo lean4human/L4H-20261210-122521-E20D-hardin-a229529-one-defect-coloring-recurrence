@@ -24,6 +24,30 @@
           "value": "从第六项起，这一递推式可由前面相邻的四项算出当前长度的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Only in-bounds bonds are counted, with no vertical or wraparound bonds. At the first recurrence index, 6, the respective lagged sequence indices are 5, 4, 3 and 2.",
+        "correspondence": {
+          "conclusion": "The signed combination of the preceding four counts equals the count at the current index, with coefficients 10, −29, 20 and −4 in that order.",
+          "correspondence": "The finite Lean filter encodes the array model and row order directly. Substitution of k + 6 for the source index converts all four lags and the index bound exactly.",
+          "definitions": "The target counts fixed-width arrays over three available colors, requiring row-major first appearances in ascending order and exactly one monochromatic horizontal, diagonal or antidiagonal bond.",
+          "hypotheses": "Every source recurrence index is an integer at least six. The array constraints are in the definition of the count. The proposition adds no initial-value assumptions.",
+          "reviewer": "site-review-Y-DY_XD9HyYK3v9l5mGpBGX9kZU3yuX7i99jB7OyIOg",
+          "scope": "The target is the first empirical formula for the literal three-column count. The second formula is the separately attributed generating series, beyond this frozen proposition.",
+          "source_statement": "The archived A229529 NAME defines the coloring count, OFFSET gives 1,1, and the first FORMULA line records an empirical recurrence for every n > 5."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite arrays, finite sets, the lifted order and integers. The independent proof submission cites the separately pinned TrureTuring recurrence.",
+        "domains": "Fin n indexes the rows, Fin 3 indexes columns and colors, and signed recurrence arithmetic takes place in ℤ. The natural binder k represents n = k + 6.",
+        "evidence": {
+          "audit_sha256": "97a1e0c979d3ebddf24e0c74398a21faa703ac74f2d0fd8ec516b4edba56a128",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fb6a1ceece448bc6f3c07de5487968b7f8adff5cc68d4f9b8a3c9076b76527d"
+        },
+        "nonvacuity": "The first row (0,0,1) with every later row equal to (1,2,1) gives admissible arrays for every positive length. The recurrence is unconditional over the index range.",
+        "preparer": "site-publication-93af8f80034e62867ecc3cdd0018d2961e9e73c0",
+        "reviewer": "site-review-Y-DY_XD9HyYK3v9l5mGpBGX9kZU3yuX7i99jB7OyIOg",
+        "source_sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8",
+        "target_digest": "4474169bd82a97ee2a025344e764394eaa679541a23ffabc7284c2de229d1661"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "93af8f80034e62867ecc3cdd0018d2961e9e73c0",
         "sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4474169bd82a97ee2a025344e764394eaa679541a23ffabc7284c2de229d1661"
     }
   }
