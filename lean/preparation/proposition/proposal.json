@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count arrays of $n$ rows and three columns with entries in $\\{0,1,2\\}$.",
+      "id": "arrays-and-colors",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells from left to right within each row and from top to bottom across the rows. Each occurrence of a color $c$ must be preceded by an occurrence of every color smaller than $c$.",
+      "id": "row-major-color-introduction",
+      "lean_fragment": "def hardinA229529Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The count of row-major normalized arrays with exactly one monochromatic bond. -/\ndef hardinA229529Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 3 → Fin 3 =>\n    @hardinA229529Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardinA229529Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>\n    hardinA229529Defects hardinA229529Horizontal hardinA229529Between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@hardinA229529Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the bonds from $(i,j)$ to $(i,j+1)$ and to $(i+1,j+1)$, together with those from $(i,j+1)$ to $(i+1,j)$, whenever both cells are in the array.",
+      "id": "horizontal-and-crossed-diagonal-bonds",
+      "lean_fragment": "/-- Horizontal column pairs within each row. -/\ndef hardinA229529Horizontal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.castSucc, j.succ)\n\ndef hardinA229529Antidiagonal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.succ, j.castSucc)\n\n/-- Column pairs from the earlier row to the next, in both diagonal directions. -/\ndef hardinA229529Between : Finset (Fin 3 × Fin 3) :=\n  hardinA229529Antidiagonal ∪ hardinA229529Antidiagonal.image Prod.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly one bond must have equal colors at its two endpoints.",
+      "id": "exactly-one-monochromatic-bond",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>\n    hardinA229529Defects hardinA229529Horizontal hardinA229529Between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@hardinA229529Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following recurrence valid in $\\mathbb{Z}$ for every integer $n\\ge 6$?\n$$a(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).$$",
+      "id": "integer-recurrence-from-six",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229529Count (n + 6) : ℤ) =\n      10 * hardinA229529Count (n + 5) - 29 * hardinA229529Count (n + 4) +\n      20 * hardinA229529Count (n + 3) - 4 * hardinA229529Count (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$ as in the OEIS entry. The recurrence starts at $n=6$, so its earliest right-hand index is $2$.",
+      "id": "sequence-offset-and-first-recurrence-index",
+      "lean_fragment": "  ∀ n : ℕ,\n    (hardinA229529Count (n + 6) : ℤ) =\n      10 * hardinA229529Count (n + 5) - 29 * hardinA229529Count (n + 4) +\n      20 * hardinA229529Count (n + 3) - 4 * hardinA229529Count (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93af8f80034e62867ecc3cdd0018d2961e9e73c0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the literal finite count and states the signed recurrence at every index from six onward. The fixed TrureTuring theorem proves that recurrence.",
+      "credit": "The entry credits R. H. Hardin and is dated 25 September 2013. Its first empirical formula lacks an individual byline. TrureTuring proves the registered recurrence in the cited Lean declaration.",
+      "motivation": "The first formula in OEIS A229529 is labelled empirical. The question is whether four preceding counts determine each later count of three-column arrays with exactly one monochromatic bond.",
+      "statement": "For each positive integer $n$, let $a(n)$ count arrays of $n$ rows and three columns with entries in $\\{0,1,2\\}$. Read the cells from left to right within each row and from top to bottom across the rows. Each occurrence of a color $c$ must be preceded by an occurrence of every color smaller than $c$.\n\nUse the bonds from $(i,j)$ to $(i,j+1)$ and to $(i+1,j+1)$, together with those from $(i,j+1)$ to $(i+1,j)$, whenever both cells are in the array. Exactly one bond must have equal colors at its two endpoints.\n\nIs the following recurrence valid in $\\mathbb{Z}$ for every integer $n\\ge 6$?\n$$a(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).$$",
+      "title": "Hardin’s three-column one-defect coloring recurrence (OEIS A229529)"
+    },
+    "zh": {
+      "contribution": "Lean 直接定义逐数组筛选所得的有限计数，并固定从第六项起的整数递推。所引 TrureTuring 定理证明的正是这一全称命题。",
+      "credit": "OEIS 条目署名 R. H. Hardin，署期 2013 年 9 月 25 日。首条经验公式没有独立署名，递推的 Lean 证明归于所引 TrureTuring 声明。",
+      "motivation": "OEIS A229529 公式栏首条给出经验递推，问题是三列数组恰有一条同色连边时，是否可由前面四项计算从第六项起的每一项。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 3$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。按从上到下的顺序读各行，每行从左到右读。每次遇到颜色 $c$ 时，所有小于 $c$ 的颜色都必须已在前面的格子出现过。\n\n只考虑 $(i,j)$ 与 $(i,j+1)$、$(i,j)$ 与 $(i+1,j+1)$、$(i,j+1)$ 与 $(i+1,j)$ 之间的连边，且两个格子都必须位于数组内。恰有一条连边的两端颜色相同。\n\n对每个整数 $n\\ge 6$，下列递推式在 $\\mathbb{Z}$ 中是否成立？\n$$a(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).$$",
+      "title": "Hardin 的三列单缺陷三染色递推（OEIS A229529）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122521-E20D-hardin-a229529-one-defect-coloring-recurrence",
+  "review_scope": {
+    "boundary_cases": "Only in-bounds bonds are counted, with no vertical or wraparound bonds. At the first recurrence index, 6, the respective lagged sequence indices are 5, 4, 3 and 2.",
+    "correspondence": {
+      "conclusion": "The signed combination of the preceding four counts equals the count at the current index, with coefficients 10, −29, 20 and −4 in that order.",
+      "correspondence": "The finite Lean filter encodes the array model and row order directly. Substitution of k + 6 for the source index converts all four lags and the index bound exactly.",
+      "definitions": "The target counts fixed-width arrays over three available colors, requiring row-major first appearances in ascending order and exactly one monochromatic horizontal, diagonal or antidiagonal bond.",
+      "hypotheses": "Every source recurrence index is an integer at least six. The array constraints are in the definition of the count. The proposition adds no initial-value assumptions.",
+      "reviewer": "site-review-Y-DY_XD9HyYK3v9l5mGpBGX9kZU3yuX7i99jB7OyIOg",
+      "scope": "The target is the first empirical formula for the literal three-column count. The second formula is the separately attributed generating series, beyond this frozen proposition.",
+      "source_statement": "The archived A229529 NAME defines the coloring count, OFFSET gives 1,1, and the first FORMULA line records an empirical recurrence for every n > 5."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite arrays, finite sets, the lifted order and integers. The independent proof submission cites the separately pinned TrureTuring recurrence.",
+    "domains": "Fin n indexes the rows, Fin 3 indexes columns and colors, and signed recurrence arithmetic takes place in ℤ. The natural binder k represents n = k + 6.",
+    "nonvacuity": "The first row (0,0,1) with every later row equal to (1,2,1) gives admissible arrays for every positive length. The recurrence is unconditional over the index range.",
+    "preparer": "site-publication-93af8f80034e62867ecc3cdd0018d2961e9e73c0",
+    "reviewer": "site-review-Y-DY_XD9HyYK3v9l5mGpBGX9kZU3yuX7i99jB7OyIOg",
+    "source_sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8",
+    "target_digest": "4474169bd82a97ee2a025344e764394eaa679541a23ffabc7284c2de229d1661"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229529, FORMULA (%F), first line, “Empirical: a(n) = 10*a(n-1) - 29*a(n-2) + 20*a(n-3) - 4*a(n-4) for n>5.” The sequence description fixes the array and OFFSET (%O) gives 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is the credited author of A229529. The entry labels the recurrence empirical. TrureTuring registered the full recurrence in issue #31121 and proved it for the literal array count at the cited commit.",
+    "revision": "93af8f80034e62867ecc3cdd0018d2961e9e73c0",
+    "sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8"
+  },
+  "source_digest": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8",
+  "sources": {
+    "README.md": {
+      "sha256": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229529Row (q k : ℕ) := Fin k → Fin q\n\n/-- Horizontal column pairs within each row. -/\ndef hardinA229529Horizontal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.castSucc, j.succ)\n\ndef hardinA229529Antidiagonal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.succ, j.castSucc)\n\n/-- Column pairs from the earlier row to the next, in both diagonal directions. -/\ndef hardinA229529Between : Finset (Fin 3 × Fin 3) :=\n  hardinA229529Antidiagonal ∪ hardinA229529Antidiagonal.image Prod.swap\n\ndef hardinA229529BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : HardinA229529Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardinA229529TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229529Row q k → List (HardinA229529Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardinA229529BondDefects V r t + hardinA229529BondDefects H t t +\n      hardinA229529TailDefects H V t ts\n\ndef hardinA229529Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229529Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229529BondDefects H r r + hardinA229529TailDefects H V r rs\n\n/-- Every smaller colour has appeared earlier in the given order. -/\ndef hardinA229529Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The count of row-major normalized arrays with exactly one monochromatic bond. -/\ndef hardinA229529Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 3 → Fin 3 =>\n    @hardinA229529Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardinA229529Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>\n    hardinA229529Defects hardinA229529Horizontal hardinA229529Between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@hardinA229529Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The empirical recurrence in OEIS A229529, with index written as n + 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229529Count (n + 6) : ℤ) =\n      10 * hardinA229529Count (n + 5) - 29 * hardinA229529Count (n + 4) +\n      20 * hardinA229529Count (n + 3) - 4 * hardinA229529Count (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "4474169bd82a97ee2a025344e764394eaa679541a23ffabc7284c2de229d1661"
+  },
+  "target_id": "proposition"
+}
