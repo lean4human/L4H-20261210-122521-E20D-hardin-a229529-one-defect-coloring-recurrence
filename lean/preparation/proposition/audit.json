@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean count is also defined at zero, but the published count starts at one and every recurrence argument is at least two.",
+      "clause": "arrays-and-colors",
+      "conclusion": "Finset.univ enumerates each array once, and the cardinality after both filters gives a(n).",
+      "definitions": "The arrays are all maps from Fin n × Fin 3 to Fin 3. The two coordinate factors encode row and column and the codomain contains exactly 0, 1 and 2.",
+      "dependencies": "Finite function enumeration supplies the ambient set. The normalization and exact-defect clauses supply the filters.",
+      "hypotheses": "The width and color alphabet are fixed at three. The description permits a coloring that uses fewer than three of the available colors.",
+      "nonvacuity": "At length one the row (0,0,1) is an allowed array and satisfies both filters, so the stated counting model has a witness.",
+      "quantifiers": "The count is defined for each input length. The recurrence later quantifies over every length at least six.",
+      "scope_and_credit": "This is the A229529 NAME definition in the entry authored by R. H. Hardin. Width extensions are outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell must have color 0. A first 2 needs previous occurrences of both 0 and 1, and there is no requirement to use 2.",
+      "clause": "row-major-color-introduction",
+      "conclusion": "The predicate filters exactly the arrays in which colors are first seen in the order 0, then 1 if used, then 2 if used.",
+      "definitions": "The condition uses the order lifted along finProdFinEquiv, with the row coordinate primary and the column coordinate secondary.",
+      "dependencies": "The target passes the lifted finite product order explicitly to hardinA229529Canonical inside the filter.",
+      "hypotheses": "The order applies to the entire array rather than restarting at each row. The color order is the standard Fin 3 order.",
+      "nonvacuity": "The row (0,0,1) is canonical, and appending rows (1,2,1) after it preserves the first-appearance order.",
+      "quantifiers": "For every cell and every color b smaller than the color at that cell, the predicate requires an earlier cell of color b.",
+      "scope_and_credit": "This matches row-major 0..2 order in the OEIS NAME and the canonical count at lines 74–83 of the fixed TrureTuring source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no wraparound. At one row there are two horizontal bonds and no diagonal bonds, and the last row has no outgoing diagonal bond.",
+      "clause": "horizontal-and-crossed-diagonal-bonds",
+      "conclusion": "The two finite bond sets and their use on rows encode exactly the horizontal, diagonal and antidiagonal adjacencies in the NAME.",
+      "definitions": "The within-row pairs are (0,1) and (1,2). Between successive rows the two diagonal directions use these pairs and their swaps.",
+      "dependencies": "The directional column pairs feed hardinA229529BondDefects through the head row term and the consecutive-row recursion.",
+      "hypotheses": "Finite column indices make each endpoint valid. The list recursion supplies only consecutive existing rows for the between-row pairs.",
+      "nonvacuity": "Each row has two horizontal bonds and every two-row block has four between-row bonds, so the specified bond tests are substantive.",
+      "quantifiers": "Each valid neighboring column pair occurs in every applicable row or pair of successive rows, as specified by its bond type.",
+      "scope_and_credit": "The adjacency types come from the OEIS NAME. The coordinates agree with the dossier and with the pair sets in the fixed theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or multiple monochromatic bonds fail the equality. At one row, only the horizontal tests contribute.",
+      "clause": "exactly-one-monochromatic-bond",
+      "conclusion": "The equality to 1 keeps precisely arrays with a single monochromatic bond, including when that bond is diagonal.",
+      "definitions": "hardinA229529BondDefects first filters a bond set by endpoint color equality, then takes the cardinality of that subset.",
+      "dependencies": "The horizontal contribution of the first row plus the recursive sum counts each later row and each between-row bond set once.",
+      "hypotheses": "The total is counted across every row and consecutive row pair. A separate canonical condition applies to the same array.",
+      "nonvacuity": "Take first row (0,0,1) and all subsequent rows (1,2,1). The first horizontal pair is monochromatic and all other bonds have different endpoint colors.",
+      "quantifiers": "For each array in the ambient finite set, the defect condition tests the total over its permitted bonds.",
+      "scope_and_credit": "This spells out exactly one mistake in the A229529 NAME and matches the equality filter in the fixed TrureTuring count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the source index is 6, and the four right-hand indices are 5, 4, 3 and 2. No claim is made at n = 5.",
+      "clause": "integer-recurrence-from-six",
+      "conclusion": "The positive proposition equates a(n) with 10a(n−1)−29a(n−2)+20a(n−3)−4a(n−4) for the entire index range.",
+      "definitions": "Each term is the literal normalized array count at the displayed length, coerced to the integers before the signed arithmetic.",
+      "dependencies": "The equation depends on the finite count defined in the target. The separately cited fixed theorem supplies a proof of the same universally quantified integer equality.",
+      "hypotheses": "The only index restriction is n > 5. Initial values, minimal recurrence order and a formal power series identity are not hypotheses.",
+      "nonvacuity": "The range contains all lengths beginning at six, and the equality is unconditional for the finite counts. The OEIS data begin with 2, 8, 58, 356, 2038 and 11184.",
+      "quantifiers": "Lean quantifies over every natural k. Replacing the source index n by k + 6 gives precisely every integer n at least 6.",
+      "scope_and_credit": "OEIS FORMULA line one labels the recurrence empirical and has no individual byline. Hardin is the entry author and TrureTuring provides the cited proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count at one belongs to the original sequence. The target uses neither a(1) nor the total Lean count at zero.",
+      "clause": "sequence-offset-and-first-recurrence-index",
+      "conclusion": "The recurrence starts at six and its first use of the fourth preceding term is a(2). The frozen assumption describes these bounds.",
+      "definitions": "The defined symbol a(n) denotes a count indexed by row length. The shift by six changes only the recurrence binder.",
+      "dependencies": "The four shifts k + 5 through k + 2 in the target follow from subtracting one through four from k + 6.",
+      "hypotheses": "The OEIS offset is 1,1. No initial numerical value is an added assumption in the frozen proposition.",
+      "nonvacuity": "Index six is represented by the binder value zero, so the recurrence starts at an actual instance of the target statement.",
+      "quantifiers": "The original sequence enumerates positive row lengths from one. The target quantifier enumerates recurrence indices beginning at six.",
+      "scope_and_credit": "The offset is from the same OEIS entry. The separate generating series uses the index-one convention but is a separate claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fb6a1ceece448bc6f3c07de5487968b7f8adff5cc68d4f9b8a3c9076b76527d",
+  "repository": "lean4human/L4H-20261210-122521-E20D-hardin-a229529-one-defect-coloring-recurrence",
+  "reviewer_operation": "site-review-Y-DY_XD9HyYK3v9l5mGpBGX9kZU3yuX7i99jB7OyIOg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS NAME, OFFSET and first FORMULA line account for the entire frozen assertion. The six anchored clauses cover the array domain, normalization, adjacency, defect count, integer equality and index range. The decoded English text agrees exactly with the frozen README and the Chinese text asserts the same six clauses. The adjacent empirical generating function has separate credit to Colin Barker and is outside the frozen recurrence, so its exclusion omits no part of the registered assertion.",
+  "source_digest": "10fe82ff7c683fd987a4c7578aec90ae877d6eaf5f1f0dd77318cc8a4c316cf8",
+  "target_id": "proposition"
+}
